@@ -5,6 +5,8 @@ FPIC-component taxonomy and the assignment colour palette (`data_mapping.json`).
 
 > **Status: BLOCKED.** Pipeline code is written and was verified with CPU smoke runs (see *Verification*). Full GPU training has **not** been run: there is no `checkpoints/best_segment.ckpt` and no `results/segmentation/segmentation_stats.json` yet. No numbers are filled in until the steps below produce them.
 
+> **Trials without results:** the final model is selected only among trials whose results exist when `report.py` runs. It prints the included trials, writes them to `results/segmentation/included_trials.json` and `summary.md`, and never estimates a missing trial. If trials 1 and 2 results are not in the output folder, the selection covers the remaining trial(s) only (possibly trial 3 alone).
+
 ## Layout
 
 | Path | Purpose |

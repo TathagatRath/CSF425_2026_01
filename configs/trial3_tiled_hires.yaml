@@ -10,7 +10,7 @@ work_scale: 0.5
 nms_iou: 0.7
 hires_proto: true
 train:
-  epochs: 80
+  epochs: 25          # shortened from 80 (deadline): trials 1-2 took ~3 h in total
   imgsz: 1024
   batch: 8
   workers: 4
@@ -18,9 +18,9 @@ train:
   lr0: 0.0005
   lrf: 0.01
   cos_lr: true
-  warmup_epochs: 3
+  warmup_epochs: 1
   weight_decay: 0.0005
-  patience: 20
+  patience: 8
   overlap_mask: false
   mask_ratio: 2
   amp: false
@@ -32,4 +32,4 @@ train:
   degrees: 0.0
   scale: 0.25
   copy_paste: 0.3
-  close_mosaic: 15
+  close_mosaic: 5

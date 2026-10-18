@@ -3,7 +3,7 @@
 A separate pixel mask and a 25-class label for each component instance on Graph-F boards, using the canonical
 FPIC-component taxonomy and the assignment colour palette (`data_mapping.json`).
 
-> **Status:** evaluated from trials 1 and 2 only (see the README for the table, the Graph-W gap and the environment). Trial 3 and trial 4 were not run. Trials 1 and 2 were evaluated from their Kaggle-trained `best.pt` weights with `--eval_only` on Graph-F validation and test boards.
+> **Status:** evaluated from trials 1 and 2 only, on Graph-F and Graph-W test boards (see the README for the table and the limits). Trial 3 and trial 4 were not run. The weights were trained on Kaggle on both datasets and re-evaluated here with `--eval_only`.
 
 > **Trials without results:** the final model is selected only among trials whose results exist when `report.py` runs. It prints the included trials, writes them to `results/segmentation/included_trials.json` and `summary.md`, and never estimates a missing trial. If trials 1 and 2 results are not in the output folder, the selection covers the remaining trial(s) only (possibly trial 3 alone).
 

@@ -1,6 +1,6 @@
 # CSF425_2026_01 - Project Assignment I
 
-Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) is evaluated from two trials (trial 1 and trial 2); trial 3 was not run, so the assignment's three-trial minimum is **not met** for Exercise 2. Graph-W was not evaluated for Exercise 2.
+Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) is evaluated from two trials (trial 1 and trial 2) on both Graph-F and Graph-W test boards; trial 3 was not run, so the assignment's three-trial minimum is **not met** for Exercise 2.
 
 Write-ups: [`docs/exercise1_report.md`](docs/exercise1_report.md) (Exercise 1), [`docs/exercise2.md`](docs/exercise2.md) (Exercise 2: data, trials, metrics, how to run).
 
@@ -47,31 +47,32 @@ One environment for both exercises: `conda env create -f config.yml && conda act
    Variables: `CKPT` (default `checkpoints/best_classification.ckpt`), `OUT` (default `results/classification`), `THRESHOLD` (default 0.48).
    Writes P/R/F1(t) plot, confusion matrix, `inference_metrics.json` and boxes coloured by predicted class (assignment palette).
 
-**Status:** `scripts/run_classification.sh` was run end to end on CPU (Python 3.8, torch 2.4.1+cpu, torchvision 0.19.1+cpu, fresh venv) with `checkpoints/best_classification.ckpt` on one sample board (57 boxes). The checkpoint loaded (resnet18, 128 px, 11,189,337 parameters, t* 0.48) and the metrics JSON, P/R/F1(t) plot, confusion matrix and colour overlay were written. That board is a sample, not a test-split result, so its score (1.000) is not reported. A run on the Graph-W and Graph-F test splits in a clean Python 3.11 environment is still to do.
+**Status:** `scripts/run_classification.sh` was run end to end on the real Graph-W test split (10 boards, 2,004 boxes) and Graph-F test split (47 boards, 3,818 boxes) in a fresh Python 3.11 CPU environment (torch 2.14.1+cpu, torchvision 0.29.1+cpu). It reproduced the numbers in the table above exactly (Graph-W 0.486, Graph-F 0.326, combined 0.414). Its outputs are `results/classification/final_model_inference_metrics.json`, `final_model_inference_confusion_matrix.png`, `final_model_inference_prf_vs_threshold.png` and the overlays `GraphF_*_pred.png` and `EDA-008_Top_pred.png`, `RPI3B_Top_pred.png`.
 
 ## Exercise 2 (instance segmentation)
 
-Submitted model: `trial2_tiled` (YOLOv8n-seg, ImageNet/COCO-pretrained `yolov8n-seg.pt`, 3,396,587 trainable parameters, 1024 px tiles of 0.5x boards, tiled inference with seam merging), `t* = 0.22` chosen on the validation boards. Checkpoint: `checkpoints/best_segment.ckpt` (13.8 MB, in the emailed zip, not in git). It was chosen between the two available trials by validation S_seg (0.3591 against 0.1359).
+Submitted model: `trial2_tiled` (YOLOv8n-seg, COCO-pretrained `yolov8n-seg.pt`, 3,396,587 trainable parameters, 1024 px tiles of 0.5x boards, tiled inference with seam merging), `t* = 0.31` chosen on the validation boards. Checkpoint: `checkpoints/best_segment.ckpt` (13.8 MB, in the emailed zip, not in git). It was chosen between the two available trials by validation S_seg (0.3378 against 0.1469).
 
-| Trial | Model / input | Trainable params | Epochs run (best) | t* (val) | Val S_seg | Test AP50 | Test mAP50:95 | Test F1_mask | Test S_seg (Graph-F) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `trial1_whole_baseline` | YOLOv8n-seg, whole board 768 px | 3,396,587 | 68 (48) | 0.20 | 0.1359 | 0.0450 | 0.0274 | 0.0789 | 0.0463 |
-| `trial2_tiled` **(submitted)** | YOLOv8n-seg, 1024 px tiles of 0.5x boards | 3,396,587 | 65 (45) | 0.22 | 0.3591 | 0.2054 | 0.1422 | 0.1503 | 0.1573 |
+| Trial | Model / input | Trainable params | Epochs run (best) | t* (val) | Val S_seg | Test AP50 | Test mAP50:95 | Test F1_mask | Test S_seg (both sets) | Graph-F test S_seg | Graph-W test S_seg (box masks) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `trial1_whole_baseline` | YOLOv8n-seg, whole board 768 px | 3,396,587 | 68 (48) | 0.06 | 0.1469 | 0.0614 | 0.0380 | 0.0822 | 0.0559 | 0.0402 | 0.0983 |
+| `trial2_tiled` **(submitted)** | YOLOv8n-seg, 1024 px tiles of 0.5x boards | 3,396,587 | 65 (45) | 0.31 | 0.3378 | 0.1806 | 0.1184 | 0.1894 | 0.1521 | 0.1609 | 0.2270 |
 
-S_seg = 0.20 AP50 + 0.50 mAP50:95 + 0.30 F1_mask, board level, masks at 0.5x board resolution. Test = the 47 official Graph-F test boards; validation = 14 Graph-F boards held out from the official train split by physical PCB (seed 42). Per-class AP/F1, P(t)/R(t)/F1(t), PR curves and loss curves are in `results/segmentation/`. Statistics: `results/segmentation/segmentation_stats.json` (same keys for both trials); which trials were included: `results/segmentation/included_trials.json`.
+S_seg = 0.20 AP50 + 0.50 mAP50:95 + 0.30 F1_mask, board level, masks at 0.5x board resolution (Graph-F) and native resolution (Graph-W, scored against box-shaped masks). The first score column is over both test sets together (47 Graph-F + 10 Graph-W boards); the last two columns score each set alone. Validation = 14 Graph-F + 6 Graph-W boards held out from the official train splits by physical PCB (seed 42). The official test splits are never used for training, checkpoint selection or the threshold. Statistics: `results/segmentation/segmentation_stats.json` (same keys for both trials); trials included: `results/segmentation/included_trials.json`; per-class AP/F1, P(t)/R(t)/F1(t), PR curves, loss curves and overlays are in `results/segmentation/`.
 
-**What this evaluation is, and is not**
-- Weights come from Kaggle training runs of trials 1 and 2 (time-budgeted: 68 and 65 epochs, 1064 s and 10263 s of logged training time). The training session versions were not recorded. The raw Ultralytics `best.pt` files were converted to the plain checkpoint format and evaluated here with `train_segmentation.py --eval_only`, so the stats were measured, not copied from the training run.
-- Evaluation environment (CPU, no GPU): Python 3.11.17, torch 2.14.1+cpu, torchvision 0.29.1+cpu, ultralytics 8.4.180, opencv-python-headless 5.0.0.
-- Graph-W test boards were **not available** for this evaluation, so Graph-W results are **not evaluated** (the Graph-W columns are empty, not estimated). `data_ratio` in the JSON (0.7566 = 115 Graph-F boards / 152 official train boards) is computed from the data used here; whether the Kaggle training runs also used Graph-W boards is not recorded. It never exceeds 1, so the data penalty A is 1.
-- Trial 3 (HighResProto384) and trial 4 were not run: `included_trials.json` lists them as without results. Per-trial overlays are left out for size; four final-model test overlays are at the top of `results/segmentation/` (`*_pred.png`, prediction on the left, ground truth on the right).
-- Test AP is low (test S_seg 0.157 against validation 0.359). The validation set is only 14 boards, and these are small, dense parts, so the gap is probably partly noise, but we have not isolated the cause.
+**Provenance and limits**
+- The weights come from Kaggle training runs of trials 1 and 2 on **both Graph-W and Graph-F** train data (all 152 official train boards, `data_ratio` = 1.0, so the data penalty A is 1). Training was time-budgeted: 68 and 65 epochs, 1064 s and 10263 s of logged training time. The Kaggle training session versions were not recorded.
+- The raw Ultralytics `best.pt` files were converted to the plain checkpoint format and evaluated here with `train_segmentation.py --eval_only`. The numbers are measured on this evaluation, not copied from the training run.
+- Evaluation environment (CPU only): Python 3.11.17, torch 2.14.1+cpu, torchvision 0.29.1+cpu, ultralytics 8.4.180, opencv-python-headless 5.0.0.
+- Trial 3 (HighResProto384) and trial 4 were not run: `included_trials.json` lists them as without results. **Only two trials are reported; the assignment asks for at least three.**
+- Test S_seg (0.152) is far below validation S_seg (0.338). The validation set is small (20 boards), and the parts are small and dense, so part of the gap may be noise; the cause has not been isolated.
+- Per-trial overlays are left out for size. Final-model test overlays are `results/segmentation/*_pred.png` (prediction left, ground truth right).
 
 Source: `src/segmentation/`. Configs: `configs/trial*.yaml`. Details and metric definitions: [`docs/exercise2.md`](docs/exercise2.md).
 
-1. Prepare data: `bash scripts/prepare_data.sh <GRAPH_F_SPLIT_ROOT>` (writes `data/graphf_seg`, override with `DATA_ROOT`).
+1. Prepare data: `bash scripts/prepare_data.sh <GRAPH_F_SPLIT_ROOT>`; add Graph-W with `python src/segmentation/prepare_data.py --src <GRAPH_F_SPLIT_ROOT> --graph_w <GRAPH_W_ROOT> --out data/graphf_seg` (writes `data/graphf_seg`, override with `DATA_ROOT`).
 2. Train, merge stats, pick `checkpoints/best_segment.ckpt` by validation S_seg: `bash scripts/train_segmentation.sh`. To re-evaluate existing weights: `train_segmentation.py --eval_only` (needs `runs/<trial>/weights/best.pt`).
-3. Inference / evaluation: `bash scripts/run_segmentation.sh` (uses the prepared test boards in `data/graphf_seg/boards/test`; writes overlays and metrics to `results/segmentation/`). Verified: it reproduced the stored numbers exactly (test S_seg 0.1573) on all 47 test boards.
+3. Inference / evaluation: `bash scripts/run_segmentation.sh` (uses the prepared test boards in `data/graphf_seg/boards/test` and `w_test`; writes overlays and metrics to `results/segmentation/`). Verified: it reproduced the stored numbers exactly (test S_seg 0.1521 over 57 boards).
 4. GPU runners (`notebooks/exercise2_kaggle*.ipynb`, `notebooks/exercise2_colab.ipynb`) were written against the team's development repo layout and their outputs must be copied into this layout.
 
 ## Results folder
@@ -111,8 +112,7 @@ The submitted `checkpoints/best_classification.ckpt` is the checkpoint named `re
 - Rare classes (BTN, FB, T, JP, S, QA and others) have very few training and test boxes, so their per-class scores are noisy and macro scores are low.
 - Graph-F boxes come from 8-connected mask regions, so touching same-class parts merge into one box.
 - Single seed, no confidence intervals.
-- Only the Run B ResNet-18 has board overlays for Graph-W; Graph-F overlays come from running `scripts/run_classification.sh` on the Graph-F test split.
-- `scripts/run_classification.sh` was verified on CPU on one sample board; a clean-environment run on the full test splits is still to do.
+- Overlays of the final model: Graph-W (`EDA-008_Top_pred.png`, `RPI3B_Top_pred.png`) and Graph-F (`GraphF_pcb_16f_cc_11_pred.png`, `GraphF_pcb_18f_cc_12_pred.png`, downscaled for size).
 
 ## Pretrained weights, external data and code
 

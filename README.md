@@ -47,7 +47,7 @@ One environment for both exercises: `conda env create -f config.yml && conda act
    Variables: `CKPT` (default `checkpoints/best_classification.ckpt`), `OUT` (default `results/classification`), `THRESHOLD` (default 0.48).
    Writes P/R/F1(t) plot, confusion matrix, `inference_metrics.json` and boxes coloured by predicted class (assignment palette).
 
-**Status:** `scripts/run_classification.sh` has not yet been executed end-to-end in a clean environment (TODO before submission).
+**Status:** `scripts/run_classification.sh` was run end to end on CPU (Python 3.8, torch 2.4.1+cpu, torchvision 0.19.1+cpu, fresh venv) with `checkpoints/best_classification.ckpt` on one sample board (57 boxes). The checkpoint loaded (resnet18, 128 px, 11,189,337 parameters, t* 0.48) and the metrics JSON, P/R/F1(t) plot, confusion matrix and colour overlay were written. That board is a sample, not a test-split result, so its score (1.000) is not reported. A run on the Graph-W and Graph-F test splits in a clean Python 3.11 environment is still to do.
 
 ## Exercise 2 (instance segmentation)
 

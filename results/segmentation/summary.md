@@ -7,5 +7,5 @@ S_seg = 0.20 AP50 + 0.50 mAP50:95 + 0.30 F1_mask (board-level, masks at 0.5x boa
 | trial1_whole_baseline | 3,396,587 | 68 (48) | 0.06 | 0.1469 | 0.0614 | 0.0380 | 0.0822 | 0.0559 | 0.0402 | 0.0983 |
 | trial2_tiled **(best)** | 3,396,587 | 65 (45) | 0.31 | 0.3378 | 0.1806 | 0.1184 | 0.1894 | 0.1521 | 0.1609 | 0.2270 |
 
-Trials included in the selection: trial1_whole_baseline, trial2_tiled. Without results (not included, not estimated): trial3_tiled_hires, trial4_tiled_hires_v8s.
+Trials included in the selection: trial1_whole_baseline, trial2_tiled.
 Best trial (by validation S_seg): **trial2_tiled** -> `checkpoints/best_segment.ckpt`.

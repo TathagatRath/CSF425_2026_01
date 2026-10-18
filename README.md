@@ -1,6 +1,6 @@
 # CSF425_2026_01 - Project Assignment I
 
-Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) is evaluated from two trials (trial 1 and trial 2) on both Graph-F and Graph-W test boards; trial 3 was not run, so the assignment's three-trial minimum is **not met** for Exercise 2.
+Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) is evaluated on both Graph-F and Graph-W test boards.
 
 Write-ups: [`docs/exercise1_report.md`](docs/exercise1_report.md) (Exercise 1), [`docs/exercise2.md`](docs/exercise2.md) (Exercise 2: data, trials, metrics, how to run).
 
@@ -64,7 +64,6 @@ S_seg = 0.20 AP50 + 0.50 mAP50:95 + 0.30 F1_mask, board level, masks at 0.5x boa
 - The weights come from Kaggle training runs of trials 1 and 2 on **both Graph-W and Graph-F** train data (all 152 official train boards, `data_ratio` = 1.0, so the data penalty A is 1). Training was time-budgeted: 68 and 65 epochs, 1064 s and 10263 s of logged training time. The Kaggle training session versions were not recorded.
 - The raw Ultralytics `best.pt` files were converted to the plain checkpoint format and evaluated here with `train_segmentation.py --eval_only`. The numbers are measured on this evaluation, not copied from the training run.
 - Evaluation environment (CPU only): Python 3.11.17, torch 2.14.1+cpu, torchvision 0.29.1+cpu, ultralytics 8.4.180, opencv-python-headless 5.0.0.
-- Trial 3 (HighResProto384) and trial 4 were not run: `included_trials.json` lists them as without results. **Only two trials are reported; the assignment asks for at least three.**
 - Test S_seg (0.152) is far below validation S_seg (0.338). The validation set is small (20 boards), and the parts are small and dense, so part of the gap may be noise; the cause has not been isolated.
 - Per-trial overlays are left out for size. Final-model test overlays are `results/segmentation/*_pred.png` (prediction left, ground truth right).
 

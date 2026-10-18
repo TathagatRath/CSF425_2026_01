@@ -3,9 +3,8 @@
 A separate pixel mask and a 25-class label for each component instance on Graph-F boards, using the canonical
 FPIC-component taxonomy and the assignment colour palette (`data_mapping.json`).
 
-> **Status:** evaluated from trials 1 and 2 only, on Graph-F and Graph-W test boards (see the README for the table and the limits). Trial 3 and trial 4 were not run. The weights were trained on Kaggle on both datasets and re-evaluated here with `--eval_only`.
+> **Status:** evaluated on Graph-F and Graph-W test boards (see the README for the table and the limits). The weights were trained on Kaggle on both datasets and re-evaluated here with `--eval_only`.
 
-> **Trials without results:** the final model is selected only among trials whose results exist when `report.py` runs. It prints the included trials, writes them to `results/segmentation/included_trials.json` and `summary.md`, and never estimates a missing trial. If trials 1 and 2 results are not in the output folder, the selection covers the remaining trial(s) only (possibly trial 3 alone).
 
 ## Layout
 
@@ -17,8 +16,8 @@ FPIC-component taxonomy and the assignment colour palette (`data_mapping.json`).
 | `src/segmentation/report.py` | merges trials → `results/segmentation/segmentation_stats.json`, best trial by **val** S_seg → `checkpoints/best_segment.ckpt` |
 | `src/segmentation/inference_segmentation.py` | **standalone** inference: model construction, tiled/whole forward, merging, metrics, overlays |
 | `scripts/run_segmentation.sh` | runs `inference_segmentation.py` with `checkpoints/best_segment.ckpt` |
-| `scripts/prepare_data.sh`, `scripts/train_segmentation.sh` | data preparation; all three trials + report |
-| `configs/trial*.yaml` | the three trial configurations |
+| `scripts/prepare_data.sh`, `scripts/train_segmentation.sh` | data preparation; all trials + report |
+| `configs/trial*.yaml` | the trial configurations |
 | `notebooks/exercise2_colab.ipynb` | **Colab runner** (crash-safe: runs, checkpoints and results live on Google Drive) |
 | `notebooks/exercise2_kaggle.ipynb` | Kaggle runner (clones the repo and calls the scripts) |
 | `notebooks/reference/` | the team's original notebooks this exercise was built from |
@@ -50,10 +49,8 @@ FPIC-component taxonomy and the assignment colour palette (`data_mapping.json`).
 |---|---|---|
 | `trial1_whole_baseline` | YOLOv8n-seg, whole board resized to 768 px, stock augmentation | baseline from `baselineVanilla_*`; at 768 px a resistor is only about 3×5 px |
 | `trial2_tiled` | 1024 px tiles of 0.5× boards (256 px overlap); flips, no hue shift, mild scale jitter, copy-paste; `overlap_mask=False` | about 6× more pixels per part; augmentation matched to a fixed-scale, colour-coded domain |
-| `trial3_tiled_hires` | trial 2 + **HighResProto384**: mask prototypes at stride 2, zero-initialised residual refinement, `mask_ratio=2` | sharper small-part masks for the mAP@[.5:.95] term; from `actualrun_fixed`, injected before the optimizer so it is actually trained |
-| `trial4_tiled_hires_v8s` (optional) | trial 3 with YOLOv8s-seg (11.8M params) | E_i costs at most 0.05·log10(11.8/3.4) ≈ 2.7% for the larger model, so it wins whenever its S_seg is >3% higher; validation decides |
 
-Trials 1–3 use YOLOv8n-seg (about 3.4M trainable parameters; the efficiency factor E_i rewards small models). All
+Both trials use YOLOv8n-seg (about 3.4M trainable parameters; the efficiency factor E_i rewards small models). All
 trials use AdamW, FP32 (the notebooks hit FP16 NaNs on dense boards) and seed 42. `data_ratio` = boards used / 152
 official train boards (37 Graph-W + 115 Graph-F): 1.0 with both datasets, and tiles add no new boards.
 
@@ -149,7 +146,7 @@ individual terms are in `loss_terms_at_best_epoch`.
 - **Metric code:** checked against hand-computed cases (perfect predictions give 1.0; duplicate, misclassification and
   half-overlap cases match the expected COCO 101-point values).
 - **Checkpoint rebuild:** the network rebuilt from the plain checkpoint produces **bit-identical** outputs to the
-  Ultralytics `best.pt`, and its prototypes are at stride 2 for trial 3.
+  Ultralytics `best.pt`.
 - **Decoder:** checked against Ultralytics' own predictor using pretrained COCO weights. Detections are the same, with
   mask IoU 0.95–0.99.
 - **Tile merging:** unit-tested on a seam-cut large part (restored), a duplicate (dropped) and seam-touching

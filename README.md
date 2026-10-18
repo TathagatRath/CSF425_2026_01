@@ -1,8 +1,8 @@
 # CSF425_2026_01 - Project Assignment I
 
-Exercise 1 (PCB component classification, 25 classes) is in this repo. Exercise 2 (instance segmentation) is **not yet merged** (TODO).
+Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) code is merged into this repo, but **training has not been run yet**, so `checkpoints/best_segment.ckpt` and `results/segmentation/segmentation_stats.json` do not exist and Exercise 2 inference is BLOCKED until they are produced.
 
-Full write-up: [`docs/exercise1_report.md`](docs/exercise1_report.md).
+Write-ups: [`docs/exercise1_report.md`](docs/exercise1_report.md) (Exercise 1), [`docs/exercise2.md`](docs/exercise2.md) (Exercise 2: data, trials, metrics, how to run).
 
 ## Result summary (Exercise 1)
 
@@ -27,7 +27,7 @@ Exactly the 25 assignment classes; the mapping from source labels is in `data_ma
 
 ## Environment
 
-`conda env create -f config.yml && conda activate csf425-cls`
+One environment for both exercises: `conda env create -f config.yml && conda activate csf425`
 
 | Item | Value |
 |---|---|
@@ -48,6 +48,16 @@ Exactly the 25 assignment classes; the mapping from source labels is in `data_ma
    Writes P/R/F1(t) plot, confusion matrix, `inference_metrics.json` and boxes coloured by predicted class (assignment palette).
 
 **Status:** `scripts/run_classification.sh` has not yet been executed end-to-end in a clean environment (TODO before submission).
+
+## Exercise 2 (instance segmentation)
+
+Status: code only, **not trained**. Source: `src/segmentation/` (`prepare_data.py`, `hires_seg.py`, `train_segmentation.py`, `report.py`, standalone `inference_segmentation.py`). Trial configs: `configs/trial*.yaml`. Details, metrics definitions and verification notes: [`docs/exercise2.md`](docs/exercise2.md).
+
+1. Prepare data: `bash scripts/prepare_data.sh <GRAPH_F_SPLIT_ROOT>` (writes `data/graphf_seg`, override with `DATA_ROOT`).
+2. Train all trials, merge stats, pick `checkpoints/best_segment.ckpt` by validation S_seg: `bash scripts/train_segmentation.sh`. GPU runners (`notebooks/exercise2_colab.ipynb`, `notebooks/exercise2_kaggle.ipynb`) were written against the team's development repo, where Exercise 2 sits under `exercise 2/` and `segmentation_stats.json` is written next to `checkpoints/`. Their outputs must be copied into this layout (`results/segmentation/segmentation_stats.json`, `checkpoints/best_segment.ckpt`). Outside the notebooks, use the scripts above.
+3. Inference / evaluation: `bash scripts/run_segmentation.sh` (writes overlays and metrics to `results/segmentation/`).
+
+Training hardware and package versions for Exercise 2 are recorded after the run (not yet available).
 
 ## Results folder
 

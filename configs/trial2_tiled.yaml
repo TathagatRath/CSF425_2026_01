@@ -1,0 +1,35 @@
+# Trial 2 - resolution fix: 1024 px tiles of half-resolution boards, PCB-specific augmentation, non-overlapping masks.
+config_name: trial2_tiled
+description: YOLOv8n-seg on 1024 px tiles at 0.5x board scale (6x more pixels per part than trial 1), flips, no hue shift, copy-paste, overlap_mask false
+seed: 42
+base_weights: yolov8n-seg.pt
+mode: tiled                # inference: sliding 1024 px tiles (256 px overlap) + seam-aware merging
+tile: 1024
+tile_overlap: 256
+work_scale: 0.5
+nms_iou: 0.7
+hires_proto: false
+train:
+  epochs: 80
+  imgsz: 1024
+  batch: 8
+  workers: 4
+  optimizer: AdamW
+  lr0: 0.0005
+  lrf: 0.01
+  cos_lr: true
+  warmup_epochs: 3
+  weight_decay: 0.0005
+  patience: 20
+  overlap_mask: false
+  mask_ratio: 4
+  amp: false
+  hsv_h: 0.0               # component colour carries class information
+  hsv_s: 0.25
+  hsv_v: 0.25
+  fliplr: 0.5
+  flipud: 0.5
+  degrees: 0.0             # arbitrary rotations create off-axis parts that never occur on these boards
+  scale: 0.25              # physical scale is fixed by the capture setup -> mild scale jitter only
+  copy_paste: 0.3
+  close_mosaic: 15

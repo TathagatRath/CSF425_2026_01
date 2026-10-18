@@ -1,0 +1,21 @@
+# Trial 1 - vanilla baseline (from baselineVanilla notebooks): whole boards downscaled to 768 px, stock YOLOv8n-seg.
+config_name: trial1_whole_baseline
+description: YOLOv8n-seg, whole boards at imgsz 768, stock augmentation, overlap masks, mask_ratio 4
+seed: 42
+base_weights: yolov8n-seg.pt
+mode: whole                # inference: resize the whole board to imgsz
+work_scale: 0.5            # evaluation resolution (fraction of the full-resolution board)
+nms_iou: 0.7
+hires_proto: false
+train:
+  epochs: 60
+  imgsz: 768
+  batch: 16
+  workers: 4
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  patience: 20
+  overlap_mask: true
+  mask_ratio: 4
+  amp: false               # FP32: the notebooks hit NaN losses with FP16 on dense boards

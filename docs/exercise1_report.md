@@ -152,7 +152,7 @@ Per-run copies are in `results/classification/run*/`; `results/classification/cl
 
 ## 9. Reproduction
 
-1. `conda env create -f config.yml && conda activate csf425-cls`
+1. `conda env create -f config.yml && conda activate csf425`
 2. Graph-F: `python scripts/fetch_graphf.py --out graphf_raw && python scripts/graphf_masks_to_voc.py --root graphf_raw/Graph-F_split --out graphf_voc`
 3. Train: `python src/classification/train_classification.py --train_root <graph_w>/train graphf_voc/train --test_root <graph_w>/test graphf_voc/test --out_dir results/classification --ckpt_dir checkpoints --epochs 40 --patience 6 --img_size 128`
 4. Inference: `scripts/run_classification.sh <graph_w>/test graphf_voc/test` (reads `checkpoints/best_classification.ckpt`).

@@ -1,7 +1,7 @@
-# Conda environment for Exercise 1 (classification training + inference).
-#   conda env create -f config.yml && conda activate csf425-cls
-# Developed on Google Colab / Kaggle GPU runtimes (torch 2.x, CUDA); the exact versions used for the final run are in README.md.
-name: csf425-cls
+# Conda environment for Exercise 1 (classification) and Exercise 2 (segmentation).
+#   conda env create -f config.yml && conda activate csf425
+# Developed on Google Colab / Kaggle GPU runtimes (T4, torch 2.x, CUDA); the exact versions used are in README.md.
+name: csf425
 channels:
   - pytorch
   - conda-forge
@@ -11,7 +11,10 @@ dependencies:
   - pip:
       - torch>=2.2
       - torchvision>=0.17
+      - ultralytics==8.4.180   # Exercise 2: hires_seg.py patches the segmentation validator of this exact version
       - numpy
+      - pandas
       - pillow
       - matplotlib
-      - opencv-python-headless   # only scripts/graphf_masks_to_voc.py
+      - pyyaml
+      - opencv-python-headless

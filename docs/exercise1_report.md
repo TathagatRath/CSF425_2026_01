@@ -160,6 +160,6 @@ Per-run copies are in `results/classification/run*/`; `results/classification/cl
 ## 10. Still to do before submission
 
 - Final checkpoint: run B ResNet-18 (val S_cls 0.379, best of the three trials sharing one validation set; 11,189,337 parameters, all trainable), t* = 0.48, not stored in the file, so `run_classification.sh` passes it.
-- Environment: Kaggle log shows Tesla T4, torch 2.11.0+cu128, Python 3.13; Colab (runs A, B): T4, versions not recorded (TODO: print them).
+- Environment: Kaggle log shows Tesla T4, torch 2.11.0+cu128, Python 3.13; Colab (runs A, B): T4, Python 3.13.15, torch 2.11.0+cu130, torchvision 0.26.0+cu130 (read on a Colab T4 runtime after training; the training logs did not record versions).
 - Run `scripts/run_classification.sh` once in a clean environment (not yet run).
 - Merge with the Exercise 2 folder into the required `CSF425_2026_XX/` layout and write the top-level README.

@@ -33,7 +33,7 @@ One environment for both exercises: `conda env create -f config.yml && conda act
 |---|---|
 | GPU (all training: Colab runs A, B; Kaggle run C) | NVIDIA Tesla T4 |
 | Kaggle session | Python 3.13, torch 2.11.0+cu128 (from the training log) |
-| Colab sessions | torch/torchvision not recorded in the training logs. A later check on a CPU-only runtime gave Python 3.13.16, torch 2.11.0+cpu, torchvision 0.26.0+cpu |
+| Colab sessions (runs A, B) | Python 3.13.15, torch 2.11.0+cu130, torchvision 0.26.0+cu130, read on a Colab T4 runtime. The training logs did not record versions, so these are from a Colab T4 session checked afterwards |
 
 ## Reproduce
 

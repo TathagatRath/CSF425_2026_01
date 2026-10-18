@@ -43,7 +43,7 @@ One environment for both exercises: `conda env create -f config.yml && conda act
    `python src/classification/train_classification.py --train_root <GRAPH_W>/train graphf_voc/train --test_root <GRAPH_W>/test graphf_voc/test --out_dir results/classification --ckpt_dir checkpoints --epochs 40 --patience 6 --img_size 128`
    Other runs: Graph-W only: `--img_size 96` with Graph-W roots only; run C: Graph-F roots only, `--aug strong --only resnet18_sqrtbal --epochs 20 --patience 20`. Kaggle runner: `notebooks/exercise1_kaggle.ipynb`.
 3. Inference / evaluation on test boards (standalone, imports only external packages):
-   `scripts/run_classification.sh <GRAPH_W>/test graphf_voc/test`
+   `scripts/run_classification.sh <GRAPH_W>/test graphf_voc/test` (with no argument it runs on the bundled sample board in `data_sample/`, a smoke test and not a test-split result)
    Variables: `CKPT` (default `checkpoints/best_classification.ckpt`), `OUT` (default `results/classification`), `THRESHOLD` (default 0.48).
    Writes P/R/F1(t) plot, confusion matrix, `inference_metrics.json` and boxes coloured by predicted class (assignment palette).
 
@@ -62,8 +62,42 @@ Training hardware and package versions for Exercise 2 are recorded after the run
 ## Results folder
 
 - `results/classification/classification_stats.json`: merged stats, keys per trial: config_name, seed, epochs, total/trainable params, train/val loss, val/test metrics, threshold, data ratio, runtime, checkpoint name.
-- `results/classification/resnet18_sqrtbal_plots.png` and `*_pred.png`: final model plots and sample overlays.
+- `results/classification/resnet18_sqrtbal_plots.png`: final model plots (macro P(t), R(t), F1(t) on test, train/val loss and validation accuracy, confusion matrix on test; counts).
+- `results/classification/final_model_classwise_prf.png`: final model per-class precision, recall and F1 on each test set (drawn from the JSON).
+- `results/classification/EDA-008_Top_pred.png`, `RPI3B_Top_pred.png`: final model overlays, boxes coloured by predicted class with the assignment palette.
 - `results/classification/runA_graphw_only/`, `runB_wf/`, `runC_f_only/`: per-run stats, plots and overlays.
+
+## Ablations (all 7 trials, same JSON schema)
+
+| Run | Trial (config_name) | Train data | Trainable params | Epochs run / max | t* (val) | Val S_cls | Test S_cls Graph-W | Test S_cls Graph-F | Test S_cls combined |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| A | `runA_resnet18_sqrtbal` | Graph-W | 11,189,337 | 10 / 40 | 0.00 | 0.710 | 0.474 | - | 0.474 |
+| A | `runA_mnv3small_sqrtbal` | Graph-W | 1,543,481 | 24 / 40 | 0.00 | 0.680 | 0.455 | - | 0.455 |
+| A | `runA_effb0_fullbal` | Graph-W | 4,039,573 | 13 / 40 | 0.18 | 0.789 | 0.487 | - | 0.487 |
+| B | `runB_resnet18_sqrtbal` **(submitted)** | Graph-W + Graph-F | 11,189,337 | 25 / 40 | 0.48 | 0.379 | 0.486 | 0.326 | 0.414 |
+| B | `runB_mnv3small_sqrtbal` | Graph-W + Graph-F | 1,543,481 | 11 / 40 | 0.17 | 0.327 | 0.463 | 0.340 | 0.394 |
+| B | `runB_effb0_fullbal` | Graph-W + Graph-F | 4,039,573 | 13 / 40 | 0.28 | 0.374 | 0.478 | 0.349 | 0.397 |
+| C | `runC_resnet18_sqrtbal` | Graph-F, strong aug | 11,189,337 | 20 / 20 | 0.37 | 0.384 | - | 0.320 | 0.320 |
+
+Seed 0 in every trial (single seed, so no mean ± std). Validation sets differ between runs (A: Graph-W boards only, B: both, C: Graph-F only), so validation scores are not comparable across runs; only test scores on the same test set are. Run A has no Graph-F test score because it never trained on Graph-F. In run A, `t* = 0.00` for two models means the validation F1 was highest with no rejection. Run D (W+F with strong augmentation) was not run.
+
+## Checkpoint naming
+
+The submitted `checkpoints/best_classification.ckpt` is the checkpoint named `resnet18_sqrtbal.ckpt` in the Run B trial `runB_resnet18_sqrtbal` (the `checkpoint_name` field in the JSON is the file name at training time). It stores `state_dict`, `arch`, `classes`, `img_size` (128), `epoch` (18) and `val_f1`. The threshold is not stored there, so `scripts/run_classification.sh` passes `t* = 0.48` by default.
+
+## Metric conventions
+
+- Macro P, R and F1 are averaged over the classes present in the evaluated split. Classes with no test box (`support: 0`) are listed in every `per_class` block with `null` precision, recall and F1, and are not counted in the macro average.
+- Predictions with confidence below `t*` count as a miss for recall and as no prediction for precision.
+- The Graph-W test split has 18 of the 25 classes, and the Graph-F test split has 20.
+
+## Known limitations
+
+- Rare classes (BTN, FB, T, JP, S, QA and others) have very few training and test boxes, so their per-class scores are noisy and macro scores are low.
+- Graph-F boxes come from 8-connected mask regions, so touching same-class parts merge into one box.
+- Single seed, no confidence intervals.
+- Only the Run B ResNet-18 has board overlays for Graph-W; Graph-F overlays come from running `scripts/run_classification.sh` on the Graph-F test split.
+- `scripts/run_classification.sh` was verified on CPU on one sample board; a clean-environment run on the full test splits is still to do.
 
 ## Pretrained weights, external data and code
 

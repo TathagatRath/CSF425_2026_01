@@ -1,0 +1,17 @@
+# Conda environment for Exercise 1 (classification training + inference).
+#   conda env create -f config.yml && conda activate csf425-cls
+# Developed on Google Colab / Kaggle GPU runtimes (torch 2.x, CUDA); the exact versions used for the final run are in README.md.
+name: csf425-cls
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - torch>=2.2
+      - torchvision>=0.17
+      - numpy
+      - pillow
+      - matplotlib
+      - opencv-python-headless   # only scripts/graphf_masks_to_voc.py

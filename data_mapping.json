@@ -1,0 +1,315 @@
+{
+  "taxonomy": "25 target classes of CS F425 Assignment I (id = index + 1)",
+  "classes": [
+    {
+      "id": 1,
+      "name": "Resistor",
+      "code": "R",
+      "color": "#E53935"
+    },
+    {
+      "id": 2,
+      "name": "Capacitor",
+      "code": "C",
+      "color": "#1E88E5"
+    },
+    {
+      "id": 3,
+      "name": "Integrated Circuit",
+      "code": "U",
+      "color": "#00ACC1"
+    },
+    {
+      "id": 4,
+      "name": "Discrete Transistor",
+      "code": "Q",
+      "color": "#8E24AA"
+    },
+    {
+      "id": 5,
+      "name": "Connector",
+      "code": "J",
+      "color": "#FB8C00"
+    },
+    {
+      "id": 6,
+      "name": "Inductor",
+      "code": "L",
+      "color": "#43A047"
+    },
+    {
+      "id": 7,
+      "name": "Resistor Coil",
+      "code": "RA",
+      "color": "#6D4C41"
+    },
+    {
+      "id": 8,
+      "name": "Diode",
+      "code": "D",
+      "color": "#D81B60"
+    },
+    {
+      "id": 9,
+      "name": "Resistor Network",
+      "code": "RN",
+      "color": "#3949AB"
+    },
+    {
+      "id": 10,
+      "name": "Test Point",
+      "code": "TP",
+      "color": "#C0CA33"
+    },
+    {
+      "id": 11,
+      "name": "Integrated Circuit (IC)",
+      "code": "IC",
+      "color": "#00897B"
+    },
+    {
+      "id": 12,
+      "name": "Plug",
+      "code": "P",
+      "color": "#FFB300"
+    },
+    {
+      "id": 13,
+      "name": "Thyristor",
+      "code": "CR",
+      "color": "#5E35B1"
+    },
+    {
+      "id": 14,
+      "name": "Motor",
+      "code": "M",
+      "color": "#039BE5"
+    },
+    {
+      "id": 15,
+      "name": "Button",
+      "code": "BTN",
+      "color": "#757575"
+    },
+    {
+      "id": 16,
+      "name": "Ferrite Bead",
+      "code": "FB",
+      "color": "#FDD835"
+    },
+    {
+      "id": 17,
+      "name": "CRA",
+      "code": "CRA",
+      "color": "#212121"
+    },
+    {
+      "id": 18,
+      "name": "Switch (SW)",
+      "code": "SW",
+      "color": "#7E57C2"
+    },
+    {
+      "id": 19,
+      "name": "Transformer",
+      "code": "T",
+      "color": "#F4511E"
+    },
+    {
+      "id": 20,
+      "name": "Fuse",
+      "code": "F",
+      "color": "#2E7D32"
+    },
+    {
+      "id": 21,
+      "name": "Vacuum Tube",
+      "code": "V",
+      "color": "#283593"
+    },
+    {
+      "id": 22,
+      "name": "Light Emitting Diode",
+      "code": "LED",
+      "color": "#7CB342"
+    },
+    {
+      "id": 23,
+      "name": "Switch (S)",
+      "code": "S",
+      "color": "#546E7A"
+    },
+    {
+      "id": 24,
+      "name": "QA",
+      "code": "QA",
+      "color": "#C2185B"
+    },
+    {
+      "id": 25,
+      "name": "Jumper Link",
+      "code": "JP",
+      "color": "#F9A825"
+    }
+  ],
+  "graph_w": {
+    "rule": "source label '<type> <designator>' (VOC <name>): the designator's alphabetic prefix is matched to a class code (longest code first, e.g. TP1 -> TP); if it matches none, the type word is used",
+    "type_to_code": {
+      "resistor": "R",
+      "capacitor": "C",
+      "resistor network": "RN",
+      "connector": "J",
+      "inductor": "L",
+      "diode": "D",
+      "transistor": "Q",
+      "ic": "U",
+      "led": "LED",
+      "switch": "SW",
+      "fuse": "F",
+      "transformer": "T",
+      "button": "BTN",
+      "jumper": "JP",
+      "plug": "P",
+      "motor": "M",
+      "thyristor": "CR",
+      "test point": "TP"
+    },
+    "void_types": [
+      "component text",
+      "pads",
+      "pins",
+      "text"
+    ],
+    "unmapped_ignored": "every other label (e.g. emi filter, clock, zener diode, heatsink, display, unknown) is ignored in training and testing; the exact list with counts is printed by train_classification.py and stored in classification_stats.json runs' logs"
+  },
+  "graph_f": {
+    "rule": "each pixel colour of the original FPIC mask palette (PCBSegClassNet create_mask.py) is one class; every 8-connected region of one colour becomes one box (scripts/graphf_masks_to_voc.py writes '<component NAME>' VOC objects); other colours are void",
+    "source_rgb": {
+      "R": [
+        255,
+        0,
+        0
+      ],
+      "C": [
+        255,
+        255,
+        0
+      ],
+      "U": [
+        0,
+        234,
+        255
+      ],
+      "Q": [
+        170,
+        0,
+        255
+      ],
+      "J": [
+        255,
+        127,
+        0
+      ],
+      "L": [
+        191,
+        255,
+        0
+      ],
+      "RA": [
+        0,
+        149,
+        255
+      ],
+      "D": [
+        106,
+        255,
+        0
+      ],
+      "RN": [
+        0,
+        64,
+        255
+      ],
+      "TP": [
+        237,
+        185,
+        185
+      ],
+      "IC": [
+        185,
+        215,
+        237
+      ],
+      "P": [
+        231,
+        233,
+        185
+      ],
+      "CR": [
+        220,
+        185,
+        237
+      ],
+      "M": [
+        185,
+        237,
+        224
+      ],
+      "BTN": [
+        143,
+        35,
+        35
+      ],
+      "FB": [
+        35,
+        98,
+        143
+      ],
+      "CRA": [
+        143,
+        106,
+        35
+      ],
+      "SW": [
+        107,
+        35,
+        143
+      ],
+      "T": [
+        79,
+        143,
+        35
+      ],
+      "F": [
+        115,
+        115,
+        115
+      ],
+      "V": [
+        204,
+        204,
+        204
+      ],
+      "LED": [
+        245,
+        130,
+        48
+      ],
+      "S": [
+        220,
+        190,
+        255
+      ],
+      "QA": [
+        170,
+        255,
+        195
+      ],
+      "JP": [
+        255,
+        250,
+        200
+      ]
+    }
+  }
+}

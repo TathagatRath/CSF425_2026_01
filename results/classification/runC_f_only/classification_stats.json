@@ -1,0 +1,409 @@
+[
+  {
+    "config_name": "resnet18_sqrtbal",
+    "seed": 0,
+    "epochs": 20,
+    "epochs_run": 20,
+    "total_params": 11189337,
+    "trainable_params": 11189337,
+    "train_loss": 0.6607276557744304,
+    "val_loss": 0.5298062979069367,
+    "val_metrics": {
+      "loss": 0.5262153458233426,
+      "precision_macro": 0.4825399794030251,
+      "recall_macro": 0.35640570888542683,
+      "f1_macro": 0.359630076862562,
+      "S_cls": 0.3835671837752276,
+      "accuracy": 0.886593591905565,
+      "per_class": {
+        "R": {
+          "precision": 0.9814651368049426,
+          "recall": 0.9814651368049426,
+          "f1": 0.9814651368049426,
+          "support": 1133
+        },
+        "C": {
+          "precision": 0.9506008010680908,
+          "recall": 0.9518716577540107,
+          "f1": 0.9512358049432197,
+          "support": 748
+        },
+        "U": {
+          "precision": 0.7285714285714285,
+          "recall": 0.8031496062992126,
+          "f1": 0.7640449438202247,
+          "support": 127
+        },
+        "Q": {
+          "precision": 0.7534246575342466,
+          "recall": 0.7857142857142857,
+          "f1": 0.7692307692307693,
+          "support": 70
+        },
+        "J": {
+          "precision": 0.5490196078431373,
+          "recall": 0.6363636363636364,
+          "f1": 0.5894736842105264,
+          "support": 44
+        },
+        "L": {
+          "precision": 0.5365853658536586,
+          "recall": 0.6666666666666666,
+          "f1": 0.5945945945945946,
+          "support": 66
+        },
+        "D": {
+          "precision": 0.525,
+          "recall": 0.4666666666666667,
+          "f1": 0.49411764705882355,
+          "support": 45
+        },
+        "RN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "TP": {
+          "precision": 1.0,
+          "recall": 0.16666666666666666,
+          "f1": 0.2857142857142857,
+          "support": 12
+        },
+        "IC": {
+          "precision": 0.24,
+          "recall": 0.5,
+          "f1": 0.32432432432432434,
+          "support": 12
+        },
+        "P": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "CR": {
+          "precision": 0.42105263157894735,
+          "recall": 0.21052631578947367,
+          "f1": 0.2807017543859649,
+          "support": 38
+        },
+        "FB": {
+          "precision": 1.0,
+          "recall": 0.12121212121212122,
+          "f1": 0.21621621621621626,
+          "support": 33
+        },
+        "SW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "T": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222222222222222,
+          "support": 8
+        },
+        "F": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "LED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "JP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        }
+      }
+    },
+    "test_metrics": {
+      "loss": 0.5991496315422078,
+      "precision_macro": 0.32891526822770667,
+      "recall_macro": 0.33570125140681345,
+      "f1_macro": 0.3112222786793645,
+      "S_cls": 0.31965667113452273,
+      "accuracy": 0.8774227344159246,
+      "per_class": {
+        "R": {
+          "precision": 0.9487908961593172,
+          "recall": 0.9514978601997147,
+          "f1": 0.9501424501424501,
+          "support": 1402
+        },
+        "C": {
+          "precision": 0.984036488027366,
+          "recall": 0.9669467787114846,
+          "f1": 0.9754167844023737,
+          "support": 1785
+        },
+        "U": {
+          "precision": 0.7426900584795322,
+          "recall": 0.6414141414141414,
+          "f1": 0.6883468834688348,
+          "support": 198
+        },
+        "Q": {
+          "precision": 0.6470588235294118,
+          "recall": 0.6346153846153846,
+          "f1": 0.6407766990291263,
+          "support": 52
+        },
+        "J": {
+          "precision": 0.696969696969697,
+          "recall": 0.34328358208955223,
+          "f1": 0.45999999999999996,
+          "support": 67
+        },
+        "L": {
+          "precision": 0.5692307692307692,
+          "recall": 0.5285714285714286,
+          "f1": 0.5481481481481482,
+          "support": 70
+        },
+        "RA": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "D": {
+          "precision": 0.5,
+          "recall": 0.35,
+          "f1": 0.4117647058823529,
+          "support": 40
+        },
+        "RN": {
+          "precision": 0.7916666666666666,
+          "recall": 0.5428571428571428,
+          "f1": 0.6440677966101694,
+          "support": 35
+        },
+        "TP": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "support": 1
+        },
+        "IC": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 29
+        },
+        "P": {
+          "precision": 0.09302325581395349,
+          "recall": 0.4,
+          "f1": 0.1509433962264151,
+          "support": 10
+        },
+        "CR": {
+          "precision": 0.3548387096774194,
+          "recall": 0.3548387096774194,
+          "f1": 0.35483870967741943,
+          "support": 31
+        },
+        "M": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 65
+        },
+        "FB": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "SW": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "T": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "F": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 13
+        },
+        "LED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "S": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        }
+      }
+    },
+    "test_metrics_by_set": {
+      "graphf_voc/test": {
+        "loss": 0.5991496315422078,
+        "precision_macro": 0.32891526822770667,
+        "recall_macro": 0.33570125140681345,
+        "f1_macro": 0.3112222786793645,
+        "S_cls": 0.31965667113452273,
+        "accuracy": 0.8774227344159246,
+        "per_class": {
+          "R": {
+            "precision": 0.9487908961593172,
+            "recall": 0.9514978601997147,
+            "f1": 0.9501424501424501,
+            "support": 1402
+          },
+          "C": {
+            "precision": 0.984036488027366,
+            "recall": 0.9669467787114846,
+            "f1": 0.9754167844023737,
+            "support": 1785
+          },
+          "U": {
+            "precision": 0.7426900584795322,
+            "recall": 0.6414141414141414,
+            "f1": 0.6883468834688348,
+            "support": 198
+          },
+          "Q": {
+            "precision": 0.6470588235294118,
+            "recall": 0.6346153846153846,
+            "f1": 0.6407766990291263,
+            "support": 52
+          },
+          "J": {
+            "precision": 0.696969696969697,
+            "recall": 0.34328358208955223,
+            "f1": 0.45999999999999996,
+            "support": 67
+          },
+          "L": {
+            "precision": 0.5692307692307692,
+            "recall": 0.5285714285714286,
+            "f1": 0.5481481481481482,
+            "support": 70
+          },
+          "RA": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          "D": {
+            "precision": 0.5,
+            "recall": 0.35,
+            "f1": 0.4117647058823529,
+            "support": 40
+          },
+          "RN": {
+            "precision": 0.7916666666666666,
+            "recall": 0.5428571428571428,
+            "f1": 0.6440677966101694,
+            "support": 35
+          },
+          "TP": {
+            "precision": 0.25,
+            "recall": 1.0,
+            "f1": 0.4,
+            "support": 1
+          },
+          "IC": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 29
+          },
+          "P": {
+            "precision": 0.09302325581395349,
+            "recall": 0.4,
+            "f1": 0.1509433962264151,
+            "support": 10
+          },
+          "CR": {
+            "precision": 0.3548387096774194,
+            "recall": 0.3548387096774194,
+            "f1": 0.35483870967741943,
+            "support": 31
+          },
+          "M": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 65
+          },
+          "FB": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          "SW": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "T": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 6
+          },
+          "F": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 13
+          },
+          "LED": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          "S": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          }
+        }
+      }
+    },
+    "threshold": 0.37,
+    "data_ratio": 1.0,
+    "runtime": 773.7851824760437,
+    "checkpoint_name": "resnet18_sqrtbal.ckpt",
+    "config": {
+      "seed": 0,
+      "epochs": 20,
+      "img_size": 128,
+      "bs": 64,
+      "smoothing": 0.1,
+      "patience": 20,
+      "aug": "strong",
+      "arch": "resnet18",
+      "lr": 0.001,
+      "sampler_power": 0.5
+    },
+    "pretrained": "torchvision resnet18 IMAGENET1K_V1"
+  }
+]

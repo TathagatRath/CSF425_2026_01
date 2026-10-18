@@ -1,0 +1,11 @@
+{
+  "included": [
+    "trial1_whole_baseline",
+    "trial2_tiled"
+  ],
+  "without_results": [
+    "trial3_tiled_hires",
+    "trial4_tiled_hires_v8s"
+  ],
+  "selected_by": "validation S_seg"
+}

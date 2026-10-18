@@ -3,7 +3,7 @@
 A separate pixel mask and a 25-class label for each component instance on Graph-F boards, using the canonical
 FPIC-component taxonomy and the assignment colour palette (`data_mapping.json`).
 
-> **Status: BLOCKED.** Pipeline code is written and was verified with CPU smoke runs (see *Verification*). Full GPU training has **not** been run: there is no `checkpoints/best_segment.ckpt` and no `results/segmentation/segmentation_stats.json` yet. No numbers are filled in until the steps below produce them.
+> **Status:** evaluated from trials 1 and 2 only (see the README for the table, the Graph-W gap and the environment). Trial 3 and trial 4 were not run. Trials 1 and 2 were evaluated from their Kaggle-trained `best.pt` weights with `--eval_only` on Graph-F validation and test boards.
 
 > **Trials without results:** the final model is selected only among trials whose results exist when `report.py` runs. It prints the included trials, writes them to `results/segmentation/included_trials.json` and `summary.md`, and never estimates a missing trial. If trials 1 and 2 results are not in the output folder, the selection covers the remaining trial(s) only (possibly trial 3 alone).
 

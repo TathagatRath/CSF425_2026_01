@@ -1,6 +1,6 @@
 # CSF425_2026_01 - Project Assignment I
 
-Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) code is merged into this repo, but **training has not been run yet**, so `checkpoints/best_segment.ckpt` and `results/segmentation/segmentation_stats.json` do not exist and Exercise 2 inference is BLOCKED until they are produced.
+Exercise 1 (PCB component classification, 25 classes) results are final. Exercise 2 (instance segmentation) is evaluated from two trials (trial 1 and trial 2); trial 3 was not run, so the assignment's three-trial minimum is **not met** for Exercise 2. Graph-W was not evaluated for Exercise 2.
 
 Write-ups: [`docs/exercise1_report.md`](docs/exercise1_report.md) (Exercise 1), [`docs/exercise2.md`](docs/exercise2.md) (Exercise 2: data, trials, metrics, how to run).
 
@@ -51,13 +51,28 @@ One environment for both exercises: `conda env create -f config.yml && conda act
 
 ## Exercise 2 (instance segmentation)
 
-Status: code only, **not trained**. Source: `src/segmentation/` (`prepare_data.py`, `hires_seg.py`, `train_segmentation.py`, `report.py`, standalone `inference_segmentation.py`). Trial configs: `configs/trial*.yaml`. Details, metrics definitions and verification notes: [`docs/exercise2.md`](docs/exercise2.md).
+Submitted model: `trial2_tiled` (YOLOv8n-seg, ImageNet/COCO-pretrained `yolov8n-seg.pt`, 3,396,587 trainable parameters, 1024 px tiles of 0.5x boards, tiled inference with seam merging), `t* = 0.22` chosen on the validation boards. Checkpoint: `checkpoints/best_segment.ckpt` (13.8 MB, in the emailed zip, not in git). It was chosen between the two available trials by validation S_seg (0.3591 against 0.1359).
+
+| Trial | Model / input | Trainable params | Epochs run (best) | t* (val) | Val S_seg | Test AP50 | Test mAP50:95 | Test F1_mask | Test S_seg (Graph-F) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `trial1_whole_baseline` | YOLOv8n-seg, whole board 768 px | 3,396,587 | 68 (48) | 0.20 | 0.1359 | 0.0450 | 0.0274 | 0.0789 | 0.0463 |
+| `trial2_tiled` **(submitted)** | YOLOv8n-seg, 1024 px tiles of 0.5x boards | 3,396,587 | 65 (45) | 0.22 | 0.3591 | 0.2054 | 0.1422 | 0.1503 | 0.1573 |
+
+S_seg = 0.20 AP50 + 0.50 mAP50:95 + 0.30 F1_mask, board level, masks at 0.5x board resolution. Test = the 47 official Graph-F test boards; validation = 14 Graph-F boards held out from the official train split by physical PCB (seed 42). Per-class AP/F1, P(t)/R(t)/F1(t), PR curves and loss curves are in `results/segmentation/`. Statistics: `results/segmentation/segmentation_stats.json` (same keys for both trials); which trials were included: `results/segmentation/included_trials.json`.
+
+**What this evaluation is, and is not**
+- Weights come from Kaggle training runs of trials 1 and 2 (time-budgeted: 68 and 65 epochs, 1064 s and 10263 s of logged training time). The training session versions were not recorded. The raw Ultralytics `best.pt` files were converted to the plain checkpoint format and evaluated here with `train_segmentation.py --eval_only`, so the stats were measured, not copied from the training run.
+- Evaluation environment (CPU, no GPU): Python 3.11.17, torch 2.14.1+cpu, torchvision 0.29.1+cpu, ultralytics 8.4.180, opencv-python-headless 5.0.0.
+- Graph-W test boards were **not available** for this evaluation, so Graph-W results are **not evaluated** (the Graph-W columns are empty, not estimated). `data_ratio` in the JSON (0.7566 = 115 Graph-F boards / 152 official train boards) is computed from the data used here; whether the Kaggle training runs also used Graph-W boards is not recorded. It never exceeds 1, so the data penalty A is 1.
+- Trial 3 (HighResProto384) and trial 4 were not run: `included_trials.json` lists them as without results. Per-trial overlays are left out for size; four final-model test overlays are at the top of `results/segmentation/` (`*_pred.png`, prediction on the left, ground truth on the right).
+- Test AP is low (test S_seg 0.157 against validation 0.359). The validation set is only 14 boards, and these are small, dense parts, so the gap is probably partly noise, but we have not isolated the cause.
+
+Source: `src/segmentation/`. Configs: `configs/trial*.yaml`. Details and metric definitions: [`docs/exercise2.md`](docs/exercise2.md).
 
 1. Prepare data: `bash scripts/prepare_data.sh <GRAPH_F_SPLIT_ROOT>` (writes `data/graphf_seg`, override with `DATA_ROOT`).
-2. Train all trials, merge stats, pick `checkpoints/best_segment.ckpt` by validation S_seg: `bash scripts/train_segmentation.sh`. GPU runners (`notebooks/exercise2_colab.ipynb`, `notebooks/exercise2_kaggle.ipynb`) were written against the team's development repo, where Exercise 2 sits under `exercise 2/` and `segmentation_stats.json` is written next to `checkpoints/`. Their outputs must be copied into this layout (`results/segmentation/segmentation_stats.json`, `checkpoints/best_segment.ckpt`). Outside the notebooks, use the scripts above.
-3. Inference / evaluation: `bash scripts/run_segmentation.sh` (writes overlays and metrics to `results/segmentation/`).
-
-Training hardware and package versions for Exercise 2 are recorded after the run (not yet available).
+2. Train, merge stats, pick `checkpoints/best_segment.ckpt` by validation S_seg: `bash scripts/train_segmentation.sh`. To re-evaluate existing weights: `train_segmentation.py --eval_only` (needs `runs/<trial>/weights/best.pt`).
+3. Inference / evaluation: `bash scripts/run_segmentation.sh` (uses the prepared test boards in `data/graphf_seg/boards/test`; writes overlays and metrics to `results/segmentation/`). Verified: it reproduced the stored numbers exactly (test S_seg 0.1573) on all 47 test boards.
+4. GPU runners (`notebooks/exercise2_kaggle*.ipynb`, `notebooks/exercise2_colab.ipynb`) were written against the team's development repo layout and their outputs must be copied into this layout.
 
 ## Results folder
 
@@ -103,4 +118,5 @@ The submitted `checkpoints/best_classification.ckpt` is the checkpoint named `re
 
 - torchvision ResNet-18, MobileNetV3-Small, EfficientNet-B0, ImageNet-1k weights (`IMAGENET1K_V1`).
 - WACV 2019 PCB dataset (Graph-W source); GraphPCB (Graph-F, public Kaggle output of the `graphpcb` notebook, MIT licence); FPIC-component masks and colour palette adapted from PCBSegClassNet `create_mask.py`.
+- Exercise 2: Ultralytics YOLOv8n-seg (AGPL-3.0), COCO-pretrained `yolov8n-seg.pt`, `ultralytics==8.4.180` (see `docs/exercise2.md` for the full citation list).
 - No external training images were added.
